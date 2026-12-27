@@ -104,6 +104,8 @@ h1 {
   margin: 0.7em 0 0.55em;
 }
 .prose .tr { text-align: center; text-wrap: balance; max-width: 32em; margin-left: auto; margin-right: auto; }
+/* transliteration on its own line, with the same gap below it as the Arabic has */
+.prose .tl { margin-bottom: 0.55em; }
 .prose .verse { margin: 1.3em 0; padding: 0; }
 .prose .verse .ar { margin: 0 0 0.25em; }
 .prose .verse .tr { margin-bottom: 0; }
