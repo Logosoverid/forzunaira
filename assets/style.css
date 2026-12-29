@@ -316,6 +316,7 @@ h1 {
 .friend-card .what { margin: 3px 0 7px; font-size: 13px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); }
 .friend-card p { margin: 0 0 6px; font-size: 18px; line-height: 1.42; text-wrap: pretty; }
 .friend-card .where { margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--gold-soft); font-size: 16px; font-style: italic; color: var(--muted); }
+.friend-card .read { margin: 4px 0 0; font-size: 16px; font-style: italic; color: var(--muted); }
 .friends a { color: var(--red); }
 .friends-note { margin: 16px auto 0; max-width: 30em; text-align: center; font-size: 16px; font-style: italic; color: var(--muted); text-wrap: balance; }
 html[data-theme="classic"] .map-join img { display: none; }
