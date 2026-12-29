@@ -353,7 +353,27 @@ html[data-theme="classic"] .map-join img { display: none; }
 .brand-box li a:hover { text-decoration: underline; }
 .brand-box .for { color: var(--muted); }
 .brand-box .for::before { content: "\00b7\00a0"; }
-@media print { .map-card, .map-fruit, .food-card, .friend-card { break-inside: avoid; } }
+/* The page "A Pyramid of Plenty" (pyramid_page.py): a stepped pyramid, narrow at the top. */
+.pyramid { display: flex; flex-direction: column; align-items: center; gap: 9px; margin: 22px auto 8px; }
+.pyr-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--red); }
+.pyr-lede { margin: 0 0 4px; font-size: 18px; font-style: italic; color: var(--muted); text-align: center; }
+.pyr-top { width: 30px; height: 30px; margin-bottom: -2px; }
+.food-next { margin: 30px 0 14px; padding-top: 22px; border-top: 1px solid var(--gold-soft); text-align: center; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--red); }
+.pyr-tier { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 9px; width: var(--w, 100%); }
+.pyr-cell { padding: 11px 16px 13px; text-align: center; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.pyr-tier.apex .pyr-cell { background: var(--paper); border: 2px solid var(--red); }
+.pyr-cell .pics { margin: 0 0 2px; font-size: 23px; line-height: 1.3; }
+.pyr-cell h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 23px; line-height: 1.2; color: var(--red); }
+.pyr-cell .when { margin: 3px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pyr-cell p { margin: 0; }
+.pyr-cell ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 6px; margin: 0; padding: 0; list-style: none; }
+.pyr-cell li { padding: 2px 10px 3px; font-size: 16.5px; line-height: 1.3; background: var(--paper); border: 1px solid var(--gold-soft); border-radius: 999px; }
+.pyr-note { margin: 12px auto 0; max-width: 30em; text-align: center; font-size: 16px; font-style: italic; color: var(--muted); text-wrap: balance; }
+@media (max-width: 640px) {
+  .pyr-tier { grid-template-columns: 1fr; width: calc(64% + var(--w, 100%) * 0.36); }
+  .pyr-tier.apex { width: 62%; }
+}
+@media print { .map-card, .map-fruit, .food-card, .friend-card, .pyr-cell { break-inside: avoid; } }
 
 /* ------------------------------------------------------- the classic look */
 /* The first look of the site: cream ground, red titles, a tiled band, no flowers.
