@@ -248,6 +248,8 @@ h1 {
 .map-stage > h2 { margin: 0 0 12px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 25px; line-height: 1.2; color: var(--red); }
 .map-row { display: grid; gap: 14px; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); }
 .map-row.one { max-width: 30em; margin: 0 auto; }
+/* an odd card left alone at the end of a two-column row sits in the middle */
+.map-row.pair > .map-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 .map-card { padding: 14px 18px 15px; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
 .map-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
 .map-card ul { margin: 0; padding: 0; list-style: none; }
@@ -272,6 +274,7 @@ h1 {
 }
 @media (max-width: 460px) {
   .map-row.pair { grid-template-columns: 1fr; }
+  .map-row.pair > .map-card:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
   .map-card li, .map-fruit li { font-size: 17px; }
 }
 /* The food chart "A Table of Good Things" (food_page.py). */
