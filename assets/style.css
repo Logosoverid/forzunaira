@@ -411,3 +411,65 @@ html[data-theme="classic"] .look::before { background: #9a70d0; box-shadow: 0 0 
   .prose h2, .brief, .verse, .step { break-inside: avoid; }
   .prose h2 { break-after: avoid; }
 }
+
+/* ------------------------------------------------------------- the graphs */
+/* The page "The Seed Oils in Numbers" (graphs_page.py). --c1 to --c4 are the colours of the lines:
+   c1 what is eaten (oil, cigarettes), c2 sugar, c3 illness, c4 a second thing beside them. Each set
+   was checked against its own background for colour-blind readers and for contrast. */
+:root { --c1: #66309a; --c2: #c2571a; --c3: #1f8a70; --c4: #2f77c4; }
+html[data-theme="classic"] { --c1: #a11a22; --c2: #b07a00; --c3: #1f8a70; --c4: #2a55a5; }
+.graphs { margin-top: 22px; }
+.graph-part { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--gold-soft); text-align: center; font-family: var(--display); font-weight: 400; font-size: 31px; line-height: 1.2; color: var(--red); }
+.graph { margin: 24px auto 0; max-width: 720px; }
+.graph h3 { margin: 0 0 3px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.2; color: var(--red); text-wrap: balance; }
+.graph .says { margin: 0 auto 10px; max-width: 33em; text-align: center; font-size: 18px; line-height: 1.4; text-wrap: pretty; }
+.graph figure { position: relative; margin: 0; padding: 12px 12px 8px; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.graph svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.graph svg.narrow { display: none; }
+.graph svg text { font-family: var(--serif); fill: var(--muted); }
+.graph svg .pt, .graph svg .lab { fill: var(--ink); font-weight: 600; }
+.graph svg .lab { paint-order: stroke; stroke: var(--box); stroke-width: 4px; stroke-linejoin: round; }
+.graph svg .lg { fill: var(--ink); }
+.graph svg .grid { stroke: var(--gold-soft); stroke-width: 0.8; }
+.graph svg .base { stroke: var(--gold); stroke-width: 1.2; }
+.graph svg .guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; visibility: hidden; pointer-events: none; }
+.graph .tip { position: absolute; z-index: 2; pointer-events: none; padding: 6px 10px 7px; background: var(--paper); border: 1px solid var(--gold); border-radius: 8px; font-size: 14.5px; line-height: 1.35; text-align: left; white-space: nowrap; box-shadow: 0 3px 10px rgba(40, 20, 60, 0.14); }
+.graph .tip b, .graph .tip span { display: block; }
+.graph .tip i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; }
+.graph figcaption { margin: 8px 2px 2px; font-size: 14px; font-style: italic; line-height: 1.35; color: var(--muted); }
+.graph details { margin: 6px 2px 2px; font-size: 14.5px; }
+.graph summary { cursor: pointer; font-style: italic; color: var(--red); }
+.graph .tbl { overflow-x: auto; margin-top: 6px; }
+.graph table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.graph th, .graph td { padding: 3px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--gold-soft); }
+.graph th:first-child { text-align: left; }
+.graph thead th { font-weight: 600; white-space: normal; vertical-align: bottom; }
+.graph .unit { margin: 0 2px 8px; font-size: 15px; color: var(--muted); }
+.oxid { margin: 0; padding: 0; list-style: none; }
+.oxid li { display: grid; grid-template-columns: 9.5em 1fr 2.2em; align-items: center; gap: 10px; padding: 5px 2px; }
+.oxid .n { font-size: 17px; line-height: 1.2; }
+.oxid small { display: block; font-size: 13px; color: var(--muted); }
+.oxid .bar { display: block; height: 18px; border-left: 1.2px solid var(--gold); }
+.oxid .bar i { display: block; height: 100%; min-width: 3px; background: var(--c1); border-radius: 0 4px 4px 0; }
+.oxid b { font-size: 17px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.chain { margin: 0; padding: 2px 0 0; list-style: none; text-align: center; }
+.chain li { position: relative; margin: 0 auto 26px; max-width: 30em; padding: 10px 16px 11px; background: var(--paper); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.chain li:last-child { margin-bottom: 4px; border-color: var(--red); }
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: -21px; width: 0; height: 0; margin-left: -8px; border: 8px solid transparent; border-top: 12px solid var(--gold); border-bottom: 0; }
+.chain b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; color: var(--red); }
+.chain span { display: block; margin-top: 3px; font-size: 16.5px; line-height: 1.4; }
+.chain .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 6px; margin-top: 7px; }
+.chain .chips i { padding: 2px 10px 3px; font-style: normal; font-size: 15.5px; background: var(--box); border: 1px solid var(--gold-soft); border-radius: 999px; }
+.graph.words { max-width: 33em; padding: 14px 20px 15px; text-align: center; background: var(--paper); border: 1.5px solid var(--gold); border-radius: 12px; }
+.graph.words p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+@media (max-width: 640px) {
+  .graph svg.wide { display: none; }
+  .graph svg.narrow { display: block; }
+  .graph-part { font-size: 27px; }
+  .graph h3 { font-size: 22px; }
+  .graph .says { font-size: 17px; }
+  .graph figure { padding: 10px 8px 7px; }
+  .oxid li { grid-template-columns: 7.6em 1fr 2em; gap: 7px; }
+  .oxid .n { font-size: 16px; }
+}
+@media print { .graph figure, .chain li { break-inside: avoid; } .graph details { display: none; } }
