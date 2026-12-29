@@ -337,12 +337,22 @@ html[data-theme="classic"] .map-join img { display: none; }
 .shop-list { margin: 0; padding: 0; list-style: none; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
 .shop-list li { padding: 12px 20px 12px; border-top: 1px solid var(--gold-soft); }
 .shop-list li:first-child { border-top: 0; }
-.shop-list h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.shop-list h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; color: var(--red); }
 .shop-list h3 a { text-decoration: none; }
 .shop-list h3 a:hover { text-decoration: underline; }
 .shop-list p { margin: 2px 0 0; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
 .shop-list .note { font-style: italic; color: var(--muted); }
 .shop-list .second { font-size: 16px; font-style: italic; }
+.brand-box { padding: 6px 20px 14px; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.brand-box h3 { margin: 12px 0 5px; padding-top: 11px; border-top: 1px solid var(--gold-soft); font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+.brand-box h3:first-child { margin-top: 6px; padding-top: 0; border-top: 0; }
+.brand-box ul { margin: 0; padding: 0; list-style: none; }
+.brand-box li { margin: 0 0 3px; font-size: 17px; line-height: 1.4; }
+.brand-box li a, .brand-box li .name { font-weight: 600; }
+.brand-box li a { text-decoration: none; }
+.brand-box li a:hover { text-decoration: underline; }
+.brand-box .for { color: var(--muted); }
+.brand-box .for::before { content: "\00b7\00a0"; }
 @media print { .map-card, .map-fruit, .food-card, .friend-card { break-inside: avoid; } }
 
 /* ------------------------------------------------------- the classic look */
