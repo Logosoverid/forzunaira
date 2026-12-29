@@ -237,6 +237,45 @@ h1 {
   .pager .next { grid-column: 1; }
 }
 
+/* ---------------------------------------------------------------- chart */
+/* The chart page "A Woman's Balance" (map_page.py) and the link to it on the home page. */
+.map { margin: 26px 0 8px; }
+.map-stage > h2 { margin: 0 0 12px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 25px; line-height: 1.2; color: var(--red); }
+.map-row { display: grid; gap: 14px; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); }
+.map-row.one { max-width: 30em; margin: 0 auto; }
+.map-card { padding: 14px 18px 15px; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.map-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+.map-card ul { margin: 0; padding: 0; list-style: none; }
+.map-card li { position: relative; margin: 0 0 4px; padding-left: 17px; font-size: 18px; line-height: 1.38; }
+.map-card li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.map-card .more { margin: 8px 0 0; font-size: 15px; font-style: italic; color: var(--muted); }
+.map-card .more a { color: var(--red); }
+.map-join { display: flex; flex-direction: column; align-items: center; margin: 4px 0; }
+.map-join::before, .map-join::after { content: ""; width: 2px; height: 16px; background: var(--gold); }
+.map-join img { width: 24px; height: 24px; margin: 3px 0; }
+.map-fruit { padding: 20px 22px 22px; text-align: center; background: var(--paper); border: 2px solid var(--red); border-radius: 14px; }
+.map-fruit h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 400; font-size: 31px; line-height: 1.15; color: var(--red); }
+.map-fruit .signs { margin: 0 0 14px; font-size: 19px; font-style: italic; text-wrap: balance; }
+.map-fruit h3 { margin: 0 0 6px; font-size: 14px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.map-fruit ul { display: inline-block; margin: 0; padding: 0; list-style: none; text-align: left; }
+.map-fruit li { position: relative; padding-left: 17px; font-size: 18px; line-height: 1.45; }
+.map-fruit li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.map-note { margin: 18px auto 0; max-width: 30em; text-align: center; font-size: 16px; font-style: italic; color: var(--muted); text-wrap: balance; }
+@media (max-width: 700px) {
+  .map-row { grid-template-columns: 1fr; }
+  .map-row.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .map-row.pair { grid-template-columns: 1fr; }
+  .map-card li, .map-fruit li { font-size: 17px; }
+}
+.chart-link { margin: 0 0 26px; text-align: center; }
+.chart-link a { display: inline-block; padding: 12px 24px 13px; border: 1.5px solid var(--gold-soft); border-radius: 6px; background: var(--box); text-decoration: none; color: var(--red); font-family: var(--display); font-size: 22px; line-height: 1.25; }
+.chart-link a:hover { border-color: var(--gold); }
+.chart-link small { display: block; margin-bottom: 3px; font-family: var(--serif); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+html[data-theme="classic"] .map-join img { display: none; }
+@media print { .map-card, .map-fruit { break-inside: avoid; } .chart-link { display: none; } }
+
 /* ------------------------------------------------------- the classic look */
 /* The first look of the site: cream ground, red titles, a tiled band, no flowers.
    look.js puts data-theme="classic" on <html> when the reader chooses it. */
