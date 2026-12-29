@@ -43,10 +43,16 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-ra
 .band { height: 44px; background: url(garland.svg) center / 96px 44px repeat-x var(--ground); border-bottom: 1px solid #e3d7f1; }
 body > .band:last-child { border-bottom: 0; border-top: 1px solid #e3d7f1; }
 
-.site-head, .site-foot { text-align: center; padding: 18px 20px; }
-.site-head a { font-family: var(--display); font-size: 22px; color: var(--red); text-decoration: none; }
-.site-head a:hover { text-decoration: underline; }
-.index .site-head { visibility: hidden; padding: 6px; }
+.site-foot { text-align: center; padding: 18px 20px; }
+/* the menu under the top band of every page (build.py, site_menu) */
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 30px; padding: 13px 20px 12px; background: var(--paper); border-bottom: 1px solid var(--gold-soft); }
+.menu a { padding-bottom: 2px; border-bottom: 2px solid transparent; font-family: var(--display); font-size: 20px; color: var(--red); text-decoration: none; }
+.menu a[aria-current] { border-bottom-color: var(--gold); }
+.menu a:hover { border-bottom-color: var(--red); }
+@media (max-width: 500px) {
+  .menu { gap: 3px 16px; padding: 10px 8px 9px; }
+  .menu a { font-size: 16px; }
+}
 .site-foot { color: var(--muted); font-style: italic; font-size: 17px; padding-top: 6px; }
 .site-foot p { margin: 4px 0; }
 .full .site-foot p:first-child, .easy .site-foot p:first-child { display: none; } /* already shown under the article */
@@ -205,11 +211,10 @@ h1 {
 @media (max-width: 1040px) {
   body { background-image: none; }
   /* ...and a few come onto the page itself: a vine draped across the head of the sheet in
-     place of the corner flourishes, a sprig to close it, a bloom either side of the site name */
+     place of the corner flourishes, a sprig to close it */
   .flourish { display: none; }
   .art-head::before { content: ""; display: block; height: 60px; max-width: 320px; margin: -8px auto 12px; background: url(swag.svg) center / contain no-repeat; }
   .sheet::after { content: ""; display: block; height: 44px; margin-top: 26px; background: url(sprig.svg) center / contain no-repeat; }
-  .site-head a::before, .site-head a::after { content: ""; display: inline-block; width: 17px; height: 17px; margin: 0 10px; vertical-align: -1px; background: url(flower.svg) center / contain no-repeat; }
 }
 @media (max-width: 820px) {
   .sheet { margin-left: 12px; margin-right: 12px; }
@@ -302,12 +307,19 @@ h1 {
   .food-key { grid-template-columns: 1fr; }
 }
 @media (max-width: 460px) { .food-tier li { font-size: 17px; } }
-.chart-link { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 26px; text-align: center; }
-.chart-link a { display: inline-block; padding: 12px 24px 13px; border: 1.5px solid var(--gold-soft); border-radius: 6px; background: var(--box); text-decoration: none; color: var(--red); font-family: var(--display); font-size: 22px; line-height: 1.25; }
-.chart-link a:hover { border-color: var(--gold); }
-.chart-link small { display: block; margin-bottom: 3px; font-family: var(--serif); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+/* The page "The Friends of Ray Peat" (friends_page.py). */
+.friends { margin: 26px auto 8px; max-width: 34em; }
+.friends .food-guide { margin-bottom: 18px; }
+.friends .food-guide .more { margin-top: 8px; font-size: 15px; font-style: italic; color: var(--muted); }
+.friend-card { break-inside: avoid; margin: 0 0 14px; padding: 15px 20px 14px; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.friend-card h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--red); }
+.friend-card .what { margin: 3px 0 7px; font-size: 13px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); }
+.friend-card p { margin: 0 0 6px; font-size: 18px; line-height: 1.42; text-wrap: pretty; }
+.friend-card .where { margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--gold-soft); font-size: 16px; font-style: italic; color: var(--muted); }
+.friends a { color: var(--red); }
+.friends-note { margin: 16px auto 0; max-width: 30em; text-align: center; font-size: 16px; font-style: italic; color: var(--muted); text-wrap: balance; }
 html[data-theme="classic"] .map-join img { display: none; }
-@media print { .map-card, .map-fruit, .food-card { break-inside: avoid; } .chart-link { display: none; } }
+@media print { .map-card, .map-fruit, .food-card, .friend-card { break-inside: avoid; } }
 
 /* ------------------------------------------------------- the classic look */
 /* The first look of the site: cream ground, red titles, a tiled band, no flowers.
@@ -330,9 +342,7 @@ html[data-theme="classic"] .editions a:hover { background: #efe3bf; }
 html[data-theme="classic"] .prose li::marker { color: var(--gold); }
 html[data-theme="classic"] .flourish { display: block; }
 html[data-theme="classic"] .art-head::before,
-html[data-theme="classic"] .sheet::after,
-html[data-theme="classic"] .site-head a::before,
-html[data-theme="classic"] .site-head a::after { display: none; }
+html[data-theme="classic"] .sheet::after { display: none; }
 html[data-theme="classic"] .look::before { background: #9a70d0; box-shadow: 0 0 0 2px #f1e8fa, 0 0 0 3px #a98fce; }
 @media (max-width: 640px) {
   html[data-theme="classic"] .band { background-size: 33px 33px; }
@@ -341,7 +351,7 @@ html[data-theme="classic"] .look::before { background: #9a70d0; box-shadow: 0 0 
 
 @media print {
   body { background: #fff none; font-size: 12pt; }
-  .band, .look, .site-head, .site-foot, .editions, .pager, .all, .downloads { display: none; }
+  .band, .look, .menu, .site-foot, .editions, .pager, .all, .downloads { display: none; }
   .sheet { border: 0; box-shadow: none; max-width: none; margin: 0; padding: 0; background: #fff; }
   .art-head::before, .sheet::after { display: none; }
   .prose h2, .brief, .verse, .step { break-inside: avoid; }
