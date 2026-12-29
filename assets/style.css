@@ -255,6 +255,9 @@ h1 {
 .map-card ul { margin: 0; padding: 0; list-style: none; }
 .map-card li { position: relative; margin: 0 0 4px; padding-left: 17px; font-size: 18px; line-height: 1.38; }
 .map-card li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.map-card .fact { margin: 6px 0 0; font-size: 16.5px; line-height: 1.38; color: var(--ink); text-wrap: pretty; }
+.map-card ul + .fact { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--gold-soft); }
+.map-card .fact b { margin-right: 3px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
 .map-card .more { margin: 8px 0 0; font-size: 15px; font-style: italic; color: var(--muted); }
 .map-card .more a { color: var(--red); }
 .map-join { display: flex; flex-direction: column; align-items: center; margin: 4px 0; }
@@ -323,6 +326,23 @@ h1 {
 .friends a { color: var(--red); }
 .friends-note { margin: 16px auto 0; max-width: 30em; text-align: center; font-size: 16px; font-style: italic; color: var(--muted); text-wrap: balance; }
 html[data-theme="classic"] .map-join img { display: none; }
+/* The page "Supplements" (supplements_page.py). */
+.shops { margin: 26px auto 8px; max-width: 34em; }
+.shops .food-guide { margin-bottom: 22px; }
+.shops .food-guide .more { margin-top: 8px; font-size: 15px; font-style: italic; color: var(--muted); }
+.shops a { color: var(--red); }
+.shop-group { margin: 0 0 22px; }
+.shop-group > h2 { margin: 0 0 10px; text-align: center; font-family: var(--display); font-weight: 400; font-size: 27px; line-height: 1.2; color: var(--red); }
+.shop-group .under { margin: -4px auto 12px; max-width: 30em; text-align: center; font-size: 16px; font-style: italic; color: var(--muted); text-wrap: balance; }
+.shop-list { margin: 0; padding: 0; list-style: none; background: var(--box); border: 1.5px solid var(--gold-soft); border-radius: 12px; }
+.shop-list li { padding: 12px 20px 12px; border-top: 1px solid var(--gold-soft); }
+.shop-list li:first-child { border-top: 0; }
+.shop-list h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.shop-list h3 a { text-decoration: none; }
+.shop-list h3 a:hover { text-decoration: underline; }
+.shop-list p { margin: 2px 0 0; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.shop-list .note { font-style: italic; color: var(--muted); }
+.shop-list .second { font-size: 16px; font-style: italic; }
 @media print { .map-card, .map-fruit, .food-card, .friend-card { break-inside: avoid; } }
 
 /* ------------------------------------------------------- the classic look */
